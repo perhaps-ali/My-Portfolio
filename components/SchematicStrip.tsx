@@ -44,11 +44,11 @@ export default function SchematicStrip() {
   const [hovered, setHovered] = useState<number | null>(null)
 
   return (
-    <div className="mt-10 -mx-5 md:-mx-8">
+    <div className="-mx-5 md:-mx-8">
       {/* Label bar */}
       <div className="flex items-center gap-3 px-5 md:px-8 py-[9px] border-t border-line bg-bg-soft">
-        <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-ink-mute">stack.modules</span>
-        <div className="flex-1 h-px bg-line" />
+        <span className="font-mono text-[9px] tracking-[0.22em] uppercase text-accent-2-bright">stack.modules</span>
+        <div className="flex-1 neon-rule opacity-50" />
         <motion.span
           className="font-mono text-[9px] tracking-[0.16em] text-accent"
           initial={{ opacity: 0 }}
@@ -72,21 +72,24 @@ export default function SchematicStrip() {
               onMouseEnter={() => setHovered(ci)}
               onMouseLeave={() => setHovered(null)}
               className={[
-                'relative flex flex-col cursor-default select-none overflow-hidden',
+                'group relative flex flex-col cursor-default select-none overflow-hidden',
                 'border-b sm:border-b-0 border-r border-line transition-colors duration-150',
                 ci % 2 === 1 ? 'border-r-0 sm:border-r' : '',
                 isLast ? 'col-span-2 sm:col-span-1 border-r-0 sm:border-r-0' : '',
               ].join(' ')}
               style={{ background: isHov ? 'var(--fill-2)' : 'var(--bg-soft)' }}
             >
+              <div aria-hidden className="scan-sweep" />
+
               {/* Top accent bar */}
               <motion.div
                 className="absolute top-0 left-0 right-0 h-[2px]"
                 style={{
-                  background: 'linear-gradient(to right, var(--accent), transparent)',
-                  opacity: c.accent ? 0.3 : 0,
+                  background: 'linear-gradient(to right, var(--accent-2-bright), var(--accent))',
+                  boxShadow: '0 0 10px rgb(var(--accent-rgb) / 0.6)',
+                  opacity: c.accent ? 0.45 : 0,
                 }}
-                animate={{ opacity: isHov ? 1 : c.accent ? 0.3 : 0 }}
+                animate={{ opacity: isHov ? 1 : c.accent ? 0.45 : 0 }}
                 transition={{ duration: 0.15 }}
               />
 
@@ -100,7 +103,7 @@ export default function SchematicStrip() {
                 >
                   <b
                     className="font-mono text-[11px] sm:text-[12px] tracking-[0.1em] transition-colors duration-150"
-                    style={{ color: c.accent || isHov ? 'var(--accent)' : 'var(--ink-mute)' }}
+                    style={{ color: isHov ? 'var(--accent)' : c.accent ? 'var(--accent-2-bright)' : 'var(--ink-mute)' }}
                   >
                     {c.label}
                   </b>
@@ -163,7 +166,7 @@ export default function SchematicStrip() {
 
                     <motion.span
                       className="inline-block w-[5px] h-[11px] ml-[1px]"
-                      style={{ background: 'var(--accent)' }}
+                      style={{ background: 'var(--accent)', boxShadow: '0 0 6px var(--accent)' }}
                       initial={{ opacity: 0 }}
                       animate={{ opacity: [0, 1, 1, 0] }}
                       transition={{ delay: cellStart + c.items.length * ITEM_DELAY, duration: 1.0, times: [0, 0.15, 0.75, 1], ease: 'easeInOut' }}
@@ -175,7 +178,7 @@ export default function SchematicStrip() {
               {/* Bottom scan line on hover */}
               <motion.div
                 className="absolute bottom-0 left-0 right-0 h-px origin-left"
-                style={{ background: 'linear-gradient(to right, var(--accent), transparent)' }}
+                style={{ background: 'linear-gradient(to right, var(--accent), var(--accent-2-bright), transparent)' }}
                 initial={{ scaleX: 0 }}
                 animate={{ scaleX: isHov ? 1 : 0 }}
                 transition={{ duration: 0.2 }}

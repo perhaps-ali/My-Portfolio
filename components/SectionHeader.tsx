@@ -1,5 +1,6 @@
 'use client'
 import { motion } from 'framer-motion'
+import GlitchText from './GlitchText'
 
 interface SectionHeaderProps {
   label: string
@@ -18,13 +19,13 @@ export default function SectionHeader({ label, title, meta }: SectionHeaderProps
     >
       {/* Top rule + label row */}
       <div className="flex items-center gap-4 mb-4">
-        <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-accent">[{label}]</span>
-        <div className="flex-1 h-px bg-line-strong" />
+        <span className="font-mono text-[10px] tracking-[0.2em] uppercase text-accent-2-bright">[{label}]</span>
+        <div className="flex-1 neon-rule opacity-60" />
         <span className="font-mono text-[10px] tracking-[0.14em] text-ink-mute">{meta}</span>
       </div>
       {/* Title */}
-      <h2 className="font-display italic text-32 md:text-48 leading-none tracking-[-0.015em] text-ink">
-        {title}
+      <h2 className="font-display font-bold uppercase text-24 md:text-36 leading-[1.1] tracking-[0.02em] text-ink">
+        <GlitchText text={title} />
       </h2>
     </motion.div>
   )
