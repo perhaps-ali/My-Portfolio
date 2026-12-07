@@ -18,10 +18,12 @@ const config: Config = {
         fill:        'var(--fill)',
         'fill-2':    'var(--fill-2)',
         accent:      'var(--accent)',
+        'accent-2':  'var(--accent-2)',
+        'accent-2-bright': 'var(--accent-2-bright)',
       },
       fontFamily: {
         mono:    ['var(--font-mono)', 'IBM Plex Mono', 'monospace'],
-        display: ['var(--font-display)', 'Cormorant Garamond', 'serif'],
+        display: ['var(--font-display)', 'Orbitron', 'sans-serif'],
         sans:    ['var(--font-sans)', 'Space Grotesk', 'sans-serif'],
       },
       fontSize: {
