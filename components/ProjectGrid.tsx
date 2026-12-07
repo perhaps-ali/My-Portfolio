@@ -36,6 +36,7 @@ export default function ProjectGrid() {
                   src={p.cover}
                   alt={p.title}
                   fill
+                  sizes="(min-width: 768px) 160px, 100vw"
                   quality={90}
                   className="object-cover object-top transition-transform duration-500 group-hover:scale-[1.04]"
                 />

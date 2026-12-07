@@ -1,7 +1,9 @@
 import Link from 'next/link'
 import Image from 'next/image'
 import { notFound } from 'next/navigation'
-import TopologyDiagram from '@/components/TopologyDiagram'
+import type { CSSProperties } from 'react'
+import NeonFrame from '@/components/NeonFrame'
+import HoloTopology from '@/components/holo-topology/HoloTopology'
 import Footer from '@/components/Footer'
 import SectionHeader from '@/components/SectionHeader'
 import { projects, getProject } from '@/lib/projects'
@@ -22,18 +24,19 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
   return (
     <div>
       {/* Hero */}
-      <section className="grid-bg grid grid-cols-1 lg:grid-cols-case-hero gap-8 lg:gap-12 items-end px-5 md:px-8 py-12 md:py-[60px] border-b border-line">
-        <div>
+      <section className="grid-bg grid grid-cols-1 lg:grid-cols-[minmax(0,1fr)_minmax(0,1.25fr)] gap-8 lg:gap-12 items-center px-5 md:px-8 py-12 md:py-[60px] border-b border-line">
+        <div className="min-w-0">
           <div className="text-10 uppercase tracking-[0.14em] text-ink-mute mb-4 font-mono">
             Work / {project.year} / <span className="text-accent">{slug}</span>
           </div>
+          {/* Orbitron is wide and titles are single words, so size the title from its length to keep it inside its column */}
           <h1
-            className="font-display leading-[0.88] tracking-[-0.03em] mb-4 text-ink"
-            style={{ fontSize: 'clamp(48px, 8vw, 108px)' }}
+            className="font-display font-bold uppercase leading-[0.95] tracking-[0.01em] mb-5 text-gradient-cerulean break-words text-[clamp(28px,calc(100vw/var(--title-chars)),84px)] lg:text-[clamp(32px,calc(44vw/var(--title-chars)),96px)]"
+            style={{ '--title-chars': project.title.length + 1 } as CSSProperties}
           >
             {project.title}.
           </h1>
-          <p className="font-display italic text-18 md:text-22 max-w-[520px] text-ink-mute mb-6 leading-[1.45]">{project.tagline}</p>
+          <p className="font-sans text-18 md:text-20 max-w-[540px] text-ink-mute mb-6 leading-[1.55]">{project.tagline}</p>
           <div className="flex items-center gap-3 flex-wrap">
             <span className="text-10 uppercase tracking-[0.12em] text-accent font-mono">{project.role}</span>
             {project.url && (
@@ -54,18 +57,19 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
           </div>
         </div>
 
-        {/* Cover frame */}
-        <div className="h-64 lg:h-120 border border-line-strong bg-bg-soft p-[14px] flex flex-col">
+        {/* Cover frame: the screenshot is shown whole (contain) over a blurred copy of itself, so any aspect ratio fits */}
+        <NeonFrame tone="muted" cut={14} innerClassName="p-[14px] flex flex-col">
           <div className="flex items-center gap-2 pb-[10px] border-b border-line mb-[10px] font-mono text-[10px] tracking-[0.12em] text-ink-mute">
-            {[0, 1, 2].map((c) => (
-              <span key={c} className="w-[6px] h-[6px] rounded-full border border-line-strong inline-block" />
+            {['var(--accent)', 'var(--accent-2-bright)', 'var(--ink-mute)'].map((color) => (
+              <span key={color} className="w-[7px] h-[7px] rounded-full inline-block" style={{ background: color }} />
             ))}
-            <span className="ml-auto">{slug}.muhammadali.dev</span>
+            <span className="ml-auto truncate">{slug}.muhammadali.dev</span>
           </div>
-          <div className="flex-1 border border-line overflow-hidden">
-            <Image src={project.cover} alt={project.title} width={1200} height={480} quality={100} className="w-full h-full object-cover object-top" />
+          <div className="relative aspect-[16/10] border border-line overflow-hidden bg-bg-soft">
+            <Image src={project.cover} alt="" aria-hidden fill sizes="(min-width: 1024px) 55vw, 100vw" quality={75} className="object-cover scale-110 blur-2xl opacity-40" />
+            <Image src={project.cover} alt={`${project.title} screenshot`} fill priority sizes="(min-width: 1024px) 55vw, 100vw" quality={90} className="object-contain" />
           </div>
-        </div>
+        </NeonFrame>
       </section>
 
       {/* Overview */}
@@ -87,24 +91,10 @@ export default async function CaseStudyPage({ params }: { params: Promise<{ slug
         </div>
       </section>
 
-      {/* System Topology */}
+      {/* System hologram */}
       <section className="px-5 md:px-8 py-14 md:py-20">
-        <SectionHeader label="Architecture" title="System topology." meta="fig.01" />
-        <div className="overflow-x-auto">
-          <div className="min-w-[720px]">
-            <TopologyDiagram
-              nodes={project.topology.nodes}
-              edges={project.topology.edges}
-              figLabel={project.topology.figLabel}
-              version={project.topology.version}
-              height={project.topology.height}
-              axisX={project.topology.axisX}
-              axisY={project.topology.axisY}
-              stack={project.topology.stack}
-              stats={project.topology.stats}
-            />
-          </div>
-        </div>
+        <SectionHeader label="Architecture" title="System hologram." meta={project.topology.figLabel.split(' — ')[0]} />
+        <HoloTopology topology={project.topology} />
       </section>
 
       {/* Prev / Next */}
