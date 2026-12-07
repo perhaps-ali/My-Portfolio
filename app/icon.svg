@@ -1,20 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
   <defs>
-    <linearGradient id="neon" x1="0" y1="0" x2="1" y2="1">
+    <linearGradient id="neon" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
       <stop offset="0" stop-color="#3fc5f0"/>
+      <stop offset="0.5" stop-color="#7f8cf2"/>
       <stop offset="1" stop-color="#ff2d95"/>
     </linearGradient>
+    <radialGradient id="core" cx="32" cy="34" r="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#16202a"/>
+      <stop offset="1" stop-color="#0a0a0a"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
   </defs>
-  <path d="M10 0H64V54L54 64H0V10Z" fill="#0a0a0a"/>
-  <path d="M11 2H62V53L53 62H2V11Z" fill="none" stroke="url(#neon)" stroke-width="1.5"/>
-  <text
-    x="32"
-    y="41"
-    font-family="'Arial Black', Arial, sans-serif"
-    font-size="20"
-    font-weight="900"
-    fill="url(#neon)"
-    text-anchor="middle"
-    letter-spacing="1"
-  >MA</text>
+
+  <!-- Cut-corner HUD frame, matching the site's panels -->
+  <path d="M13 1.5H51L62.5 13V51L51 62.5H13L1.5 51V13Z" fill="url(#core)"/>
+  <path d="M13 3H51L61 13V51L51 61H13L3 51V13Z" fill="none" stroke="url(#neon)" stroke-width="2"/>
+
+  <!-- MA monogram: the M's last stroke doubles as the A's left leg -->
+  <g fill="none" stroke="url(#neon)" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="miter" filter="url(#glow)">
+    <path d="M14 47V19L25 33L36 19L50 47"/>
+    <path d="M25 33H43"/>
+  </g>
+
+  <!-- Neural node at the apex -->
+  <circle cx="36" cy="17.5" r="3.4" fill="#ff2d95" filter="url(#glow)"/>
+  <circle cx="36" cy="17.5" r="1.4" fill="#ffd6ec"/>
 </svg>
