@@ -41,12 +41,13 @@ export default function HorizontalTimeline() {
       {/* Track with label + animated fill */}
       <div className="hidden md:block mb-8">
         <div className="flex justify-between mb-1">
-          <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-ink-mute">2022</span>
+          <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-accent-2-bright">2022</span>
           <span className="font-mono text-[9px] tracking-[0.18em] uppercase text-accent">now</span>
         </div>
         <div className="h-px bg-line-strong relative overflow-hidden">
           <motion.div
-            className="absolute inset-y-0 right-0 bg-accent"
+            className="absolute inset-y-0 right-0"
+            style={{ background: 'linear-gradient(to right, var(--accent-2-bright), var(--accent))', boxShadow: '0 0 8px var(--accent)' }}
             initial={{ width: 0 }}
             whileInView={{ width: '25%' }}
             viewport={{ once: true }}
@@ -81,13 +82,21 @@ export default function HorizontalTimeline() {
               >
                 {/* Top border indicator — desktop only */}
                 <div
-                  className="hidden md:block h-[2px] mb-5 transition-colors duration-200"
-                  style={{ background: active ? 'var(--accent)' : 'var(--line-strong)' }}
+                  className="hidden md:block h-[2px] mb-5 transition-all duration-200"
+                  style={{
+                    background: active ? 'linear-gradient(to right, var(--accent-2-bright), var(--accent))' : 'var(--line-strong)',
+                    boxShadow: active ? '0 0 10px rgb(var(--accent-rgb) / 0.55)' : 'none',
+                  }}
                 />
 
                 <motion.div animate={{ y: isHov ? -2 : 0 }} transition={{ duration: 0.15 }}>
-                  <div className="font-mono text-[10px] tracking-[0.14em] uppercase text-accent mb-2">{n.yr}</div>
-                  <div className="font-display italic text-20 md:text-22 leading-[1.15] mb-[5px] text-ink">
+                  <div className="flex items-center gap-2 font-mono text-[10px] tracking-[0.14em] uppercase text-accent-2-bright mb-3">
+                    {n.current && (
+                      <span className="neon-flicker w-[6px] h-[6px] rounded-full bg-accent" style={{ boxShadow: '0 0 8px var(--accent)' }} />
+                    )}
+                    {n.yr}
+                  </div>
+                  <div className="font-display font-semibold uppercase tracking-[0.03em] text-14 md:text-[15px] leading-[1.3] mb-[6px] text-ink">
                     {n.role}
                   </div>
                   <div

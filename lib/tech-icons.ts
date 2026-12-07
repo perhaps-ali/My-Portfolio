@@ -7,7 +7,7 @@ import {
 } from 'react-icons/si'
 import { IconType } from 'react-icons'
 
-/** Shared tech-name → { icon, brand color } lookup, used by SchematicStrip and TechOrbit. */
+/** Shared tech-name → { icon, brand color } lookup, used by TechIcon (stack pipeline and tech radar). */
 export const TECH_ICON_MAP: Record<string, { Icon: IconType; color: string }> = {
   'Next.js':       { Icon: SiNextdotjs,        color: '#ffffff' },
   'React':         { Icon: SiReact,            color: '#61DAFB' },

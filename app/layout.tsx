@@ -1,9 +1,9 @@
 import type { Metadata } from 'next'
-import { IBM_Plex_Mono, Cormorant_Garamond, Space_Grotesk } from 'next/font/google'
+import { IBM_Plex_Mono, Orbitron, Space_Grotesk } from 'next/font/google'
 import { MotionConfig } from 'framer-motion'
 import './globals.css'
 import Nav from '@/components/Nav'
-import AccentCycler from '@/components/AccentCycler'
+import ScanlineOverlay from '@/components/ScanlineOverlay'
 
 const mono = IBM_Plex_Mono({
   subsets: ['latin'],
@@ -12,10 +12,8 @@ const mono = IBM_Plex_Mono({
   display: 'swap',
 })
 
-const display = Cormorant_Garamond({
+const display = Orbitron({
   subsets: ['latin'],
-  weight: ['400', '500', '600', '700'],
-  style: ['normal', 'italic'],
   variable: '--font-display',
   display: 'swap',
 })
@@ -46,9 +44,9 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
     <html lang="en" className={`${mono.variable} ${display.variable} ${sans.variable}`}>
       <body>
         <MotionConfig reducedMotion="user">
-          <AccentCycler />
           <Nav />
           <main>{children}</main>
+          <ScanlineOverlay />
         </MotionConfig>
       </body>
     </html>

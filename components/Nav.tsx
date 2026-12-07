@@ -6,6 +6,8 @@ import { useEffect, useState } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import SearchModal from './SearchModal'
 import ContactOverlay from './ContactOverlay'
+import GlitchText from './GlitchText'
+import { hudCut } from '@/lib/hud'
 
 const links = [
   { label: 'Home',  href: '/' },
@@ -33,25 +35,26 @@ export default function Nav() {
   return (
     <>
       <nav
-        className="sticky top-0 z-50 grid items-center px-5 md:px-8 py-[14px] border-b border-line backdrop-blur-12
+        className="sticky top-0 z-50 grid items-center px-5 md:px-8 py-[14px] backdrop-blur-12
           grid-cols-[auto_auto] md:grid-cols-nav md:gap-8"
-        style={{ background: 'rgba(10,10,10,0.88)' }}
+        style={{ background: 'rgb(10 10 10 / 0.86)' }}
       >
+        <div aria-hidden className="neon-rule absolute inset-x-0 bottom-0 opacity-70" />
         {/* Brand */}
         <div className="flex items-center gap-[10px]">
           <div className="flex items-center gap-[3px]">
             <span className="glow-pulse w-[7px] h-[7px] rounded-full block" style={{ backgroundColor: 'var(--accent)' }} />
           </div>
-          <Link href="/" className="text-12 font-semibold text-ink tracking-005 hover:text-accent transition-colors">
-            muhammadali
+          <Link href="/" className="font-display text-12 font-bold uppercase tracking-[0.12em] text-ink hover:text-accent transition-colors">
+            <GlitchText text="muhammadali" />
           </Link>
-          <span className="text-11 text-ink-mute hidden sm:inline">/v6.2026</span>
+          <span className="text-11 text-accent-2-bright hidden sm:inline">/v6.2026</span>
         </div>
 
         {/* Command Bar */}
         <button
           onClick={() => setSearchOpen(true)}
-          className="hidden md:flex items-center gap-2 w-full max-w-480 mx-auto px-3 py-[6px] border border-line rounded-sm text-ink-mute cursor-pointer hover:border-accent hover:text-ink transition active:scale-[0.98]"
+          className="hidden md:flex items-center gap-2 w-full max-w-480 mx-auto px-3 py-[6px] border border-line text-ink-mute cursor-pointer hover:border-accent-2-bright hover:text-ink hover:shadow-[0_0_16px_rgb(var(--accent-2-bright-rgb)/0.18)] transition active:scale-[0.98]"
           style={{ background: 'var(--fill)' }}
         >
           <Search size={12} />
@@ -67,19 +70,26 @@ export default function Nav() {
               <Link
                 key={l.href}
                 href={l.href}
-                className="text-11 tracking-005 px-3 py-[6px] transition duration-200 rounded-sm active:scale-[0.96] inline-block"
-                style={{
-                  color: active ? 'var(--ink)' : 'var(--ink-mute)',
-                  background: active ? 'var(--fill-2)' : 'transparent',
-                }}
+                aria-current={active ? 'page' : undefined}
+                className="relative text-11 tracking-005 px-3 py-[6px] transition-colors duration-200 hover:text-ink active:scale-[0.96] inline-block"
+                style={{ color: active ? 'var(--ink)' : 'var(--ink-mute)' }}
               >
                 {l.label}
+                {active && (
+                  <motion.span
+                    layoutId="nav-active"
+                    aria-hidden
+                    className="absolute left-3 right-3 -bottom-[2px] h-[2px] bg-accent"
+                    style={{ boxShadow: '0 0 10px var(--accent)' }}
+                  />
+                )}
               </Link>
             )
           })}
           <button
             onClick={() => setContactOpen(true)}
-            className="text-11 tracking-005 px-3 py-[6px] border border-accent text-accent cursor-pointer bg-transparent transition duration-200 hover:bg-accent hover:text-bg rounded-sm ml-1 active:scale-[0.96]"
+            className="hud-clip text-11 tracking-005 px-4 py-[6px] text-bg bg-accent cursor-pointer border-0 transition duration-200 hover:brightness-110 hover:shadow-[0_0_20px_rgb(var(--accent-rgb)/0.55)] ml-2 active:scale-[0.96]"
+            style={hudCut(6)}
           >
             Contact
           </button>
@@ -87,7 +97,7 @@ export default function Nav() {
 
         {/* Status */}
         <div className="hidden md:flex items-center gap-[6px]">
-          <span className="glow-pulse w-[7px] h-[7px] rounded-full block" style={{ backgroundColor: 'var(--accent)' }} />
+          <span className="neon-flicker w-[7px] h-[7px] rounded-full block bg-accent-2-bright" style={{ boxShadow: '0 0 8px var(--accent-2-bright)' }} />
           <span className="text-11 tracking-005 text-ink-mute">Available</span>
         </div>
 
@@ -95,7 +105,8 @@ export default function Nav() {
         <div className="md:hidden justify-self-end flex items-center gap-2">
           <button
             onClick={() => setContactOpen(true)}
-            className="text-10 tracking-005 px-3 py-[5px] border border-accent text-accent cursor-pointer bg-transparent rounded-sm transition-transform active:scale-[0.94]"
+            className="hud-clip text-10 tracking-005 px-3 py-[5px] text-bg bg-accent cursor-pointer border-0 transition-transform active:scale-[0.94]"
+            style={hudCut(5)}
           >
             Contact
           </button>
@@ -116,7 +127,7 @@ export default function Nav() {
             initial={{ opacity: 0 }}
             animate={{ opacity: 1 }}
             exit={{ opacity: 0 }}
-            className="fixed inset-0 z-[100] flex flex-col justify-center items-center gap-8 bg-bg"
+            className="grid-bg fixed inset-0 z-[100] flex flex-col justify-center items-center gap-8 bg-bg"
           >
             <button
               onClick={() => setMenuOpen(false)}
@@ -137,9 +148,9 @@ export default function Nav() {
                 key={l.href}
                 href={l.href}
                 onClick={() => setMenuOpen(false)}
-                className="font-display text-48 text-ink hover:text-accent transition active:scale-95 inline-block"
+                className="font-display font-bold uppercase tracking-[0.06em] text-36 text-ink hover:text-accent transition active:scale-95 inline-block"
               >
-                {l.label}
+                <GlitchText text={l.label} />
               </Link>
             ))}
           </motion.div>

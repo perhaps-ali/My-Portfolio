@@ -1,18 +1,31 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64">
-  <!-- Background -->
-  <rect width="64" height="64" rx="14" fill="#0a0a0a"/>
-  <!-- Amber border -->
-  <rect x="2" y="2" width="60" height="60" rx="12" fill="none" stroke="#f59e0b" stroke-width="1.5"/>
-  <!-- Initials -->
-  <text
-    x="32"
-    y="46"
-    font-family="Georgia, 'Times New Roman', serif"
-    font-size="28"
-    font-style="italic"
-    font-weight="600"
-    fill="#f59e0b"
-    text-anchor="middle"
-    letter-spacing="-0.5"
-  >MA</text>
+  <defs>
+    <linearGradient id="neon" x1="8" y1="8" x2="56" y2="56" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#3fc5f0"/>
+      <stop offset="0.5" stop-color="#7f8cf2"/>
+      <stop offset="1" stop-color="#ff2d95"/>
+    </linearGradient>
+    <radialGradient id="core" cx="32" cy="34" r="30" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#16202a"/>
+      <stop offset="1" stop-color="#0a0a0a"/>
+    </radialGradient>
+    <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+      <feGaussianBlur stdDeviation="1.6" result="blur"/>
+      <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+  </defs>
+
+  <!-- Cut-corner HUD frame, matching the site's panels -->
+  <path d="M13 1.5H51L62.5 13V51L51 62.5H13L1.5 51V13Z" fill="url(#core)"/>
+  <path d="M13 3H51L61 13V51L51 61H13L3 51V13Z" fill="none" stroke="url(#neon)" stroke-width="2"/>
+
+  <!-- MA monogram: the M's last stroke doubles as the A's left leg -->
+  <g fill="none" stroke="url(#neon)" stroke-width="5.2" stroke-linecap="square" stroke-linejoin="miter" filter="url(#glow)">
+    <path d="M14 47V19L25 33L36 19L50 47"/>
+    <path d="M25 33H43"/>
+  </g>
+
+  <!-- Neural node at the apex -->
+  <circle cx="36" cy="17.5" r="3.4" fill="#ff2d95" filter="url(#glow)"/>
+  <circle cx="36" cy="17.5" r="1.4" fill="#ffd6ec"/>
 </svg>

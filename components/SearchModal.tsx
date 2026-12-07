@@ -78,10 +78,11 @@ export default function SearchModal({ open, onClose }: Props) {
             exit={{ opacity: 0, y: -8, scale: 0.98 }}
             transition={{ duration: 0.18, ease: 'easeOut' }}
             className="fixed top-[80px] inset-x-4 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 z-[201] md:w-full md:max-w-[600px] border border-line-strong bg-bg-soft"
-            style={{ boxShadow: '0 24px 64px rgba(0,0,0,0.6)' }}
+            style={{ boxShadow: '0 24px 64px rgba(0,0,0,0.6), 0 0 40px rgb(var(--accent-2-bright-rgb) / 0.12)' }}
           >
+            <div aria-hidden className="neon-rule" />
             <div className="flex items-center gap-3 px-4 py-3 border-b border-line">
-              <Search size={14} className="text-ink-mute shrink-0" />
+              <Search size={14} className="text-accent-2-bright shrink-0" />
               <input
                 ref={inputRef}
                 type="text"
@@ -105,14 +106,17 @@ export default function SearchModal({ open, onClose }: Props) {
                     href={item.href}
                     onClick={onClose}
                     onMouseEnter={() => setCursor(i)}
-                    className="flex items-start gap-3 px-4 py-3 border-b border-line transition-colors"
-                    style={{ background: i === cursor ? 'var(--fill-2)' : 'transparent' }}
+                    className="flex items-start gap-3 px-4 py-3 border-b border-line border-l-2 transition-colors"
+                    style={{
+                      background: i === cursor ? 'var(--fill-2)' : 'transparent',
+                      borderLeftColor: i === cursor ? 'var(--accent)' : 'transparent',
+                    }}
                   >
                     <span
                       className="text-[9px] uppercase tracking-018 mt-[3px] shrink-0 px-[6px] py-[2px] border"
                       style={{
                         color: item.type === 'Project' ? 'var(--accent)' : 'var(--ink-mute)',
-                        borderColor: item.type === 'Project' ? 'var(--accent)' : 'var(--line)',
+                        borderColor: item.type === 'Project' ? 'var(--accent)' : 'var(--line-strong)',
                       }}
                     >
                       {item.type}
