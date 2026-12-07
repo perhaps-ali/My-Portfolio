@@ -172,6 +172,84 @@ h1, h2, h3, h4 {
   animation: scan-sweep 0.9s ease-out 1 forwards;
 }
 
+/* ── Capability visuals ── */
+/* Pause decorative loops while off screen (usePausedWhenHidden sets data-paused). */
+.paused-when-hidden[data-paused='true'],
+.paused-when-hidden[data-paused='true'] * { animation-play-state: paused !important; }
+
+@keyframes edge-pulse {
+  0%   { transform: translate(0, 0); opacity: 0; }
+  12%  { opacity: 1; }
+  88%  { opacity: 1; }
+  100% { transform: translate(var(--dx), var(--dy)); opacity: 0; }
+}
+.edge-pulse { animation: edge-pulse var(--dur, 2.2s) linear var(--delay, 0s) infinite both; }
+
+@keyframes node-glow {
+  0%, 100% { opacity: 0.45; }
+  50%      { opacity: 1; }
+}
+.node-glow { animation: node-glow 2.6s ease-in-out var(--delay, 0s) infinite; }
+
+@keyframes wire-build {
+  0%, 6%    { opacity: 0; transform: scaleX(0.15); }
+  16%, 84%  { opacity: 1; transform: scaleX(1); }
+  94%, 100% { opacity: 0; transform: scaleX(1); }
+}
+.wire-block { transform-origin: left center; animation: wire-build 7s cubic-bezier(0.22, 1, 0.36, 1) var(--delay, 0s) infinite both; }
+
+@keyframes log-scroll {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-50%); }
+}
+.log-scroll { animation: log-scroll 16s linear infinite; }
+
+@keyframes sql-type {
+  0%        { width: 0; }
+  14%, 100% { width: var(--chars); }
+}
+.sql-line { overflow: hidden; white-space: nowrap; width: var(--chars); animation: sql-type 8s steps(var(--steps)) var(--delay, 0s) infinite both; }
+
+@keyframes sql-row {
+  0%, 48%  { opacity: 0; transform: translateY(4px); }
+  56%, 92% { opacity: 1; transform: none; }
+  100%     { opacity: 0; }
+}
+.sql-row { animation: sql-row 8s ease-out var(--delay, 0s) infinite both; }
+
+@keyframes graph-draw {
+  0%       { stroke-dashoffset: 1; opacity: 1; }
+  38%, 86% { stroke-dashoffset: 0; opacity: 1; }
+  100%     { stroke-dashoffset: 0; opacity: 0; }
+}
+.graph-path { stroke-dasharray: 1; animation: graph-draw 7s ease-in-out var(--delay, 0s) infinite both; }
+
+@keyframes commit-pop {
+  0%       { transform: scale(0); opacity: 1; }
+  8%, 86%  { transform: scale(1); opacity: 1; }
+  100%     { transform: scale(1); opacity: 0; }
+}
+.commit-dot { transform-box: fill-box; transform-origin: center; animation: commit-pop 7s ease-out var(--delay, 0s) infinite both; }
+
+@keyframes particle-drift {
+  from { transform: translateY(0); }
+  to   { transform: translateY(-25%); }
+}
+.particle-drift { animation: particle-drift 60s linear infinite; }
+
+/* Reduced motion: show every visual in its finished state instead of looping. */
+@media (prefers-reduced-motion: reduce) {
+  .wire-block, .sql-line, .sql-row, .graph-path, .commit-dot, .log-scroll, .node-glow, .particle-drift { animation: none !important; }
+  .edge-pulse { display: none; }
+}
+
+@keyframes scroll-hint {
+  0%   { transform: translateY(-100%); }
+  100% { transform: translateY(350%); }
+}
+
+.scroll-hint-dot { animation: scroll-hint 1.8s ease-in-out infinite; }
+
 /* Slow two-blink cycle: stays far under the 3-flashes/sec seizure threshold */
 @keyframes neon-flicker {
   0%, 88%, 100% { opacity: 1; }
