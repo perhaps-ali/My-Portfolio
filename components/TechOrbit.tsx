@@ -14,10 +14,10 @@ interface Ring {
 
 // Ordered innermost → outermost by item count, so denser rings get more circumference.
 const RINGS: Ring[] = [
-  { id: 'data',     color: '#34d399', radius: 16, duration: 42, reverse: false, items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Mongoose', 'PL/SQL'] },
-  { id: 'tooling',  color: '#a78bfa', radius: 26, duration: 58, reverse: true,  items: ['Git', 'GitHub', 'Linux', 'Figma', 'Bootstrap', 'VS Code'] },
-  { id: 'backend',  color: '#38bdf8', radius: 36, duration: 74, reverse: false, items: ['FastAPI', 'Django REST', 'Node.js', 'Express', 'REST', 'JWT / Auth', 'OpenAPI'] },
-  { id: 'frontend', color: '#e8e6e1', radius: 45, duration: 92, reverse: true,  items: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'Vue.js', 'HTML / CSS'] },
+  { id: 'data',     color: '#ff2d95', radius: 16, duration: 42, reverse: false, items: ['PostgreSQL', 'MySQL', 'MongoDB', 'Mongoose', 'PL/SQL'] },
+  { id: 'tooling',  color: '#ff8cc8', radius: 26, duration: 58, reverse: true,  items: ['Git', 'GitHub', 'Linux', 'Figma', 'Bootstrap', 'VS Code'] },
+  { id: 'backend',  color: '#3fc5f0', radius: 36, duration: 74, reverse: false, items: ['FastAPI', 'Django REST', 'Node.js', 'Express', 'REST', 'JWT / Auth', 'OpenAPI'] },
+  { id: 'frontend', color: '#e6edf3', radius: 45, duration: 92, reverse: true,  items: ['JavaScript', 'TypeScript', 'React', 'Next.js', 'Tailwind CSS', 'Framer Motion', 'Vue.js', 'HTML / CSS'] },
 ]
 
 const CENTER = 50
@@ -42,7 +42,7 @@ export default function TechOrbit() {
       {/* Ambient glow */}
       <div
         className="pointer-events-none absolute inset-0 rounded-full"
-        style={{ background: 'radial-gradient(circle at 50% 50%, rgba(245,158,11,0.1) 0%, rgba(245,158,11,0.03) 40%, transparent 72%)' }}
+        style={{ background: 'radial-gradient(circle at 50% 50%, rgb(var(--accent-rgb) / 0.10) 0%, rgb(var(--accent-2-bright-rgb) / 0.04) 40%, transparent 72%)' }}
       />
 
       {/* Static orbit path rings */}
@@ -88,8 +88,8 @@ export default function TechOrbit() {
           left: `${CENTER}%`, top: `${CENTER}%`, transform: `translate(-50%,-50%) scale(${hubHovered ? 1.08 : 1})`,
           width: '20%', height: '20%',
           borderColor: 'var(--accent)',
-          background: 'radial-gradient(circle at 35% 30%, rgba(245,158,11,0.16), var(--bg-soft) 72%)',
-          boxShadow: hubHovered ? '0 0 44px rgba(245,158,11,0.32)' : '0 0 32px rgba(245,158,11,0.2)',
+          background: 'radial-gradient(circle at 35% 30%, rgb(var(--accent-rgb) / 0.18), var(--bg-soft) 72%)',
+          boxShadow: hubHovered ? '0 0 44px rgb(var(--accent-rgb) / 0.4), 0 0 80px rgb(var(--accent-2-bright-rgb) / 0.15)' : '0 0 32px rgb(var(--accent-rgb) / 0.25)',
         }}
       >
         <span

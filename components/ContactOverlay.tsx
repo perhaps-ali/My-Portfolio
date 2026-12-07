@@ -4,11 +4,12 @@ import { useActionState, useEffect } from 'react'
 import { motion, AnimatePresence } from 'framer-motion'
 import { X } from 'lucide-react'
 import { sendContactEmail, type ContactState } from '@/app/actions/contact'
+import { hudCut } from '@/lib/hud'
 
 const initialState: ContactState = { status: 'idle', message: '' }
 
 const inputClass =
-  'w-full bg-transparent border border-line px-4 py-3 text-12 text-ink font-mono placeholder:text-ink-mute focus:outline-none focus:border-accent transition-colors duration-150'
+  'w-full bg-transparent border border-line px-4 py-3 text-12 text-ink font-mono placeholder:text-ink-mute focus:outline-none focus:border-accent focus:shadow-[0_0_14px_rgb(var(--accent-rgb)/0.25)] transition duration-150'
 
 interface Props {
   open: boolean
@@ -52,27 +53,29 @@ export default function ContactOverlay({ open, onClose }: Props) {
             animate={{ x: 0, opacity: 1 }}
             exit={{ x: '100%', opacity: 0 }}
             transition={{ duration: 0.35, ease: [0.32, 0.72, 0, 1] }}
-            className="fixed top-0 right-0 bottom-0 z-[301] w-full max-w-[560px] bg-bg border-l border-line overflow-y-auto flex flex-col"
+            className="fixed top-0 right-0 bottom-0 z-[301] w-full max-w-[560px] bg-bg overflow-y-auto flex flex-col"
+            style={{ boxShadow: '-1px 0 0 var(--accent-2-bright), -12px 0 48px rgb(var(--accent-2-bright-rgb) / 0.12)' }}
           >
             {/* Ambient glow */}
             <div
-              className="pointer-events-none absolute top-0 right-0 w-80 h-80 opacity-[0.06]"
-              style={{ background: 'radial-gradient(circle at top right, var(--accent), transparent 70%)' }}
+              aria-hidden
+              className="pointer-events-none absolute top-0 right-0 w-96 h-96"
+              style={{ background: 'radial-gradient(circle at top right, rgb(var(--accent-rgb) / 0.14), transparent 70%)' }}
             />
 
             {/* Header */}
             <div className="flex items-start justify-between px-8 pt-8 pb-6 border-b border-line shrink-0">
               <div>
                 <div className="flex items-center gap-2 mb-2">
-                  <span className="glow-pulse w-[6px] h-[6px] rounded-full bg-accent block" />
-                  <span className="text-10 uppercase tracking-018 text-accent">// contact · open to work</span>
+                  <span className="neon-flicker w-[6px] h-[6px] rounded-full bg-accent block" style={{ boxShadow: '0 0 8px var(--accent)' }} />
+                  <span className="text-10 uppercase tracking-018 text-accent-2-bright">{'// contact · open to work'}</span>
                 </div>
                 <h2
-                  className="font-display italic leading-none tracking-tighter text-ink"
-                  style={{ fontSize: 'clamp(36px, 5vw, 56px)' }}
+                  className="font-display font-bold uppercase leading-[1.02] tracking-[0.01em]"
+                  style={{ fontSize: 'clamp(30px, 4.2vw, 46px)' }}
                 >
-                  Get in<br />
-                  <em style={{ color: 'var(--accent)' }}>touch.</em>
+                  <span className="block text-gradient-cerulean">Get in</span>
+                  <span className="text-gradient-rose">touch.</span>
                 </h2>
               </div>
               <button
@@ -92,8 +95,8 @@ export default function ContactOverlay({ open, onClose }: Props) {
                   animate={{ opacity: 1, y: 0 }}
                   className="h-full flex flex-col items-center justify-center text-center gap-4"
                 >
-                  <div className="w-12 h-12 border border-accent flex items-center justify-center text-accent text-20">✓</div>
-                  <h3 className="font-display italic text-28 text-ink">{state.message}</h3>
+                  <div className="w-12 h-12 rounded-full border border-accent flex items-center justify-center text-accent text-20" style={{ boxShadow: '0 0 20px rgb(var(--accent-rgb) / 0.45)' }}>✓</div>
+                  <h3 className="font-display font-semibold uppercase text-22 text-ink">{state.message}</h3>
                   <p className="text-12 text-ink-mute">I'll get back to you within 24 hours.</p>
                   <button
                     onClick={onClose}
@@ -106,22 +109,22 @@ export default function ContactOverlay({ open, onClose }: Props) {
                 <form action={formAction} className="grid gap-5">
                   <div className="grid grid-cols-2 gap-4">
                     <div>
-                      <label className="text-10 uppercase tracking-018 text-accent block mb-2">Name *</label>
+                      <label className="text-10 uppercase tracking-018 text-accent-2-bright block mb-2">Name *</label>
                       <input name="name" type="text" required placeholder="Your name" className={inputClass} />
                     </div>
                     <div>
-                      <label className="text-10 uppercase tracking-018 text-accent block mb-2">Email *</label>
+                      <label className="text-10 uppercase tracking-018 text-accent-2-bright block mb-2">Email *</label>
                       <input name="email" type="email" required placeholder="you@example.com" className={inputClass} />
                     </div>
                   </div>
 
                   <div>
-                    <label className="text-10 uppercase tracking-018 text-accent block mb-2">Subject</label>
+                    <label className="text-10 uppercase tracking-018 text-accent-2-bright block mb-2">Subject</label>
                     <input name="subject" type="text" placeholder="What's this about?" className={inputClass} />
                   </div>
 
                   <div>
-                    <label className="text-10 uppercase tracking-018 text-accent block mb-2">Message *</label>
+                    <label className="text-10 uppercase tracking-018 text-accent-2-bright block mb-2">Message *</label>
                     <textarea name="message" required rows={6} placeholder="Tell me about your project…" className={`${inputClass} resize-none`} />
                   </div>
 
@@ -134,13 +137,10 @@ export default function ContactOverlay({ open, onClose }: Props) {
                   <button
                     type="submit"
                     disabled={pending}
-                    className="w-full py-3 text-11 uppercase tracking-018 font-mono border transition duration-150 disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer bg-transparent active:scale-[0.98] disabled:active:scale-100"
-                    style={{
-                      borderColor: 'var(--accent)',
-                      color: pending ? 'var(--ink-mute)' : 'var(--accent)',
-                    }}
+                    className="hud-clip w-full py-3 text-11 uppercase tracking-018 font-mono font-semibold border-0 text-bg bg-accent transition duration-150 hover:shadow-[0_0_24px_rgb(var(--accent-rgb)/0.5)] disabled:opacity-50 disabled:cursor-not-allowed cursor-pointer active:scale-[0.98] disabled:active:scale-100"
+                    style={hudCut(8)}
                   >
-                    {pending ? 'Sending…' : 'Send message →'}
+                    {pending ? 'Sending…' : 'Send message'}
                   </button>
                 </form>
               )}
@@ -149,11 +149,11 @@ export default function ContactOverlay({ open, onClose }: Props) {
             {/* Footer strip */}
             <div className="px-8 py-5 border-t border-line shrink-0 grid grid-cols-2 gap-3 text-11 text-ink-mute">
               <div>
-                <div className="text-10 uppercase tracking-018 text-accent mb-1">Response</div>
+                <div className="text-10 uppercase tracking-018 text-accent-2-bright mb-1">Response</div>
                 Within 24 hours
               </div>
               <div>
-                <div className="text-10 uppercase tracking-018 text-accent mb-1">Email</div>
+                <div className="text-10 uppercase tracking-018 text-accent-2-bright mb-1">Email</div>
                 muhammaddali908@gmail.com
               </div>
             </div>
